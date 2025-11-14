@@ -1,0 +1,216 @@
+Below is the cleaned, corrected, exam-perfect version of all steps you need.
+
+⭐ AWS EC2 – RDS – S3 PRACTICAL
+
+(No admin access – working under exam AWS account)
+
+PART 1: EC2 PRACTICAL
+🔹 Step 1: Log in to AWS Management Console
+
+Use exam-provided AWS login.
+
+Go to EC2 service from search bar.
+
+🔹 Step 2: Launch EC2 Instance
+
+Click Launch Instance
+
+Fill:
+
+Name: <YourName-RollNo>
+
+AMI: Ubuntu / Amazon Linux / Debian / CentOS (any one as required)
+
+Instance Type: t2.micro (Free Tier)
+
+Key Pair:
+
+Click Create new key pair
+
+Name it: rollnumber
+
+Download .pem file
+
+Network:
+
+Allow SSH from My IP
+
+Storage: Default only (DO NOT add extra volume)
+
+Launch instance
+
+🔹 Step 3: Add Tags
+
+Add tags during or after creation:
+
+Key	Value
+Name	your_name
+roll_no	your_roll_no
+project	Cloud-Practical
+date	Today’s date
+teacher_name	Prof. Meera Kumar
+🔹 Step 4: Connect to EC2 Using SSH
+Before connecting (must run once):
+chmod 400 yourkey.pem
+
+
+Replace yourkey.pem with correct filename.
+
+✔ Amazon Linux 2
+ssh -i yourkey.pem ec2-user@<Public-DNS>
+
+✔ Ubuntu
+ssh -i yourkey.pem ubuntu@<Public-DNS>
+
+✔ Debian
+ssh -i yourkey.pem admin@<Public-DNS>
+
+✔ CentOS / RHEL / Rocky Linux
+ssh -i yourkey.pem centos@<Public-DNS>
+
+
+📌 Use the correct username based on OS you selected.
+
+🔹 Step 5: Run Basic Commands
+lsblk
+sudo apt update    # (Ubuntu/Debian)
+sudo yum update    # (Amazon Linux / CentOS)
+
+
+📷 Take screenshots of:
+
+Instance page
+
+Tags
+
+SSH login
+
+Commands output
+
+PART 2 — RDS PRACTICAL (MySQL)
+🔹 Step 1: Create RDS DB Instance
+
+AWS Console → RDS → Create database
+
+Method: Standard create
+
+Engine: MySQL
+
+Free tier: Yes
+
+DB Identifier: mysql-lab-01
+
+Username: admin
+
+Password: <yourpassword>
+
+Instance class: db.t3.micro
+Storage: 20GB (default)
+
+Connectivity
+
+Public Access: YES (temporary)
+
+VPC security group → Create new → allow My IP
+
+Additional options
+
+Initial DB name: classicmodels
+
+Backup retention: 0
+
+Monitoring: Off
+
+Deletion protection: Off
+
+🔹 Step 2: Add Tags
+
+Same tags as EC2.
+
+🔹 Step 3: Wait Until Status = Available
+
+Copy:
+
+Endpoint
+
+Port 3306
+
+🔹 Step 4: Add MySQL Inbound Rule
+
+EC2 → Security Groups → your RDS SG → Inbound rules:
+
+Type	Port	Source
+MySQL/Aurora	3306	My IP
+
+Save rules.
+
+🔹 Step 5: Connect from MySQL Workbench
+
+New connection:
+
+Field	Value
+Hostname	RDS endpoint
+Port	3306
+User	admin
+Password	stored in vault
+
+Test Connection → Should be green.
+
+🔹 Step 6: Import classicmodels.sql
+
+Go to:
+https://www.mysqltutorial.org/wp-content/uploads/2023/10/mysqlsampledatabase.zip
+
+Extract classicmodels.sql
+
+Workbench → Server → Data Import
+
+Select file → Import into schema: classicmodels
+
+Start Import
+
+Tables will appear.
+
+🔹 Step 7: Export Database
+
+Workbench → Server → Data Export
+
+Choose schema classicmodels
+
+Export to file:
+
+classicmodels_export.sql
+
+PART 3 — S3 PRACTICAL
+🔹 Step 1: Create S3 Bucket
+
+AWS → S3 → Create bucket
+
+Bucket name: rollno-bucket-01
+
+Region: Same as RDS
+
+Disable "Block public access" if required
+
+Add tags
+
+Create bucket.
+
+🔹 Step 2: Upload SQL File
+
+Upload:
+
+classicmodels_export.sql
+
+🔹 Step 3: Download File Again
+
+Click → Download
+(Take screenshot)
+
+PART 4 — CLEANUP
+
+Delete RDS
+
+Delete S3 bucket
+
+Terminate EC2 instance
